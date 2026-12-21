@@ -1,0 +1,346 @@
+﻿<Window x:Class="FatSecretmvp.Views.AddRecipeToDiaryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FatSecretmvp.Views"
+        mc:Ignorable="d"
+        Title="Добавить рецепт в дневник"
+        Height="650"
+        Width="540"
+        MinHeight="550"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F7F2">
+
+    <Window.Resources>
+
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#52665A"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style x:Key="InputBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="#263B31"/>
+            <Setter Property="Background" Value="#FAFCF9"/>
+            <Setter Property="BorderBrush" Value="#E3EAE1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#263B31"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="9">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="0"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Border"
+                                        Property="BorderBrush"
+                                        Value="#78A889"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#263B31"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#E3EAE1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Padding" Value="12,9"/>
+                        <Setter Property="Foreground" Value="#263B31"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border x:Name="ItemBorder"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="7"
+                                    Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ItemBorder"
+                                            Property="Background"
+                                            Value="#EAF2E9"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="ItemBorder"
+                                            Property="Background"
+                                            Value="#DCEBDD"/>
+                                            <Setter Property="Foreground"
+                                            Value="#527F64"/>
+                                            <Setter Property="FontWeight"
+                                            Value="SemiBold"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="MainBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="10"/>
+
+                            <ContentPresenter
+                        Margin="12,0,38,0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"
+                        Content="{TemplateBinding SelectionBoxItem}"
+                        ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                        IsHitTestVisible="False"/>
+
+                            <ToggleButton
+                        Focusable="False"
+                        ClickMode="Press"
+                        IsChecked="{Binding IsDropDownOpen, Mode=TwoWay,
+                            RelativeSource={RelativeSource TemplatedParent}}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        HorizontalAlignment="Right"
+                        Width="38">
+                                <Path Data="M 0 0 L 4 4 L 8 0"
+                              Stroke="#78A889"
+                              StrokeThickness="1.8"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                            </ToggleButton>
+
+                            <Popup x:Name="PART_Popup"
+                           Placement="Bottom"
+                           IsOpen="{TemplateBinding IsDropDownOpen}"
+                           AllowsTransparency="True"
+                           Focusable="False"
+                           PopupAnimation="Fade">
+                                <Border Background="#FFFFFF"
+                                BorderBrush="#E3EAE1"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Margin="0,5,0,0"
+                                Padding="5">
+                                    <ScrollViewer MaxHeight="220"
+                                          SnapsToDevicePixels="True">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="MainBorder"
+                                Property="BorderBrush"
+                                Value="#78A889"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="MainBorder"
+                                Property="BorderBrush"
+                                Value="#B8D0BA"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="MainBorder"
+                                Property="Opacity"
+                                Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="CornerRadius" Value="13"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
+            <Setter Property="BorderBrush" Value="#E8EDE5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="AddButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="49"/>
+            <Setter Property="Background" Value="#78A889"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="11">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#659777"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#527F65"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+
+            <!-- Заголовок -->
+            <TextBlock Text="DAILY NUTRITION"
+                       FontSize="11"
+                       FontWeight="Bold"
+                       Foreground="#78A889"
+                       Margin="0,0,0,7"/>
+
+            <TextBlock Text="Добавление рецепта"
+                       FontSize="27"
+                       FontWeight="Bold"
+                       Foreground="#263B31"
+                       Margin="0,0,0,7"/>
+
+            <TextBlock Text="Добавь готовое блюдо в свой дневник питания."
+                       FontSize="13"
+                       Foreground="#87948A"
+                       Margin="0,0,0,22"/>
+
+            <!-- Название рецепта -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="ВЫБРАННЫЙ РЕЦЕПТ"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#78A889"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock x:Name="RecipeNameText"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#263B31"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Порции -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="КОЛИЧЕСТВО ПОРЦИЙ"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#78A889"
+                               Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Сколько порций ты съел?"
+                               Style="{StaticResource FieldLabelStyle}"/>
+
+                    <TextBox x:Name="ServingsBox"
+                             Style="{StaticResource InputBoxStyle}"
+                             Text="1"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Приём пищи -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="ПРИЁМ ПИЩИ"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#78A889"
+                               Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Выбери категорию"
+                               Style="{StaticResource FieldLabelStyle}"/>
+
+                    <ComboBox x:Name="MealBox"
+                              Style="{StaticResource ComboBoxStyle}"
+                              SelectedIndex="0">
+
+                        <ComboBoxItem Content="Завтрак"
+                                      Tag="breakfast"/>
+
+                        <ComboBoxItem Content="Обед"
+                                      Tag="lunch"/>
+
+                        <ComboBoxItem Content="Ужин"
+                                      Tag="dinner"/>
+
+                        <ComboBoxItem Content="Перекус"
+                                      Tag="snack"/>
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <!-- Пищевая ценность -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="ПИЩЕВАЯ ЦЕННОСТЬ"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#78A889"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock Text="КБЖУ выбранного количества порций"
+                               FontSize="12"
+                               Foreground="#87948A"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock x:Name="NutritionText"
+                               FontSize="14"
+                               Foreground="#263B31"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Добавление -->
+            <Button Content="Добавить в дневник"
+                    Style="{StaticResource AddButtonStyle}"
+                    Click="AddToDiary_Click"
+                    Margin="0,5,0,18"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

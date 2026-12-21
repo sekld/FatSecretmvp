@@ -1,0 +1,264 @@
+﻿<Window x:Class="FatSecretmvp.Views.AddRecipeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FatSecretmvp.Views"
+        mc:Ignorable="d"
+        Title="Добавить рецепт"
+        Height="780"
+        Width="700"
+        MinHeight="650"
+        MinWidth="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7F2">
+
+    <Window.Resources>
+
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#52665A"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style x:Key="InputBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#263B31"/>
+            <Setter Property="Background" Value="#FAFCF9"/>
+            <Setter Property="BorderBrush" Value="#E3EAE1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#263B31"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="9">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="0"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Border"
+                                        Property="BorderBrush"
+                                        Value="#78A889"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#263B31"/>
+            <Setter Property="Background" Value="#FAFCF9"/>
+            <Setter Property="BorderBrush" Value="#E3EAE1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="CornerRadius" Value="13"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
+            <Setter Property="BorderBrush" Value="#E8EDE5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="GreenButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#78A889"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#659777"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#527F65"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SaveButtonStyle" TargetType="Button"
+               BasedOn="{StaticResource GreenButtonStyle}">
+            <Setter Property="Height" Value="49"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="15,10"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,22">
+            <TextBlock Text="MY RECIPES"
+                       FontSize="11"
+                       FontWeight="Bold"
+                       Foreground="#78A889"
+                       Margin="0,0,0,7"/>
+
+            <TextBlock Text="Создание рецепта"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#263B31"
+                       Margin="0,0,0,7"/>
+
+            <TextBlock Text="Создай собственный рецепт и рассчитай его пищевую ценность."
+                       FontSize="13"
+                       Foreground="#87948A"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Название -->
+        <Border Grid.Row="1"
+                Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="НАЗВАНИЕ РЕЦЕПТА"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="#78A889"
+                           Margin="0,0,0,14"/>
+
+                <TextBlock Text="Название"
+                           Style="{StaticResource FieldLabelStyle}"/>
+
+                <TextBox x:Name="NameBox"
+                         Style="{StaticResource InputBoxStyle}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Добавление ингредиентов -->
+        <Border Grid.Row="2"
+                Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="ДОБАВЛЕНИЕ ИНГРЕДИЕНТОВ"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="#78A889"
+                           Margin="0,0,0,14"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="105"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ComboBox x:Name="ProductComboBox"
+                              Style="{StaticResource ComboBoxStyle}"
+                              DisplayMemberPath="Name"
+                              Margin="0,0,9,0"/>
+
+                    <TextBox x:Name="GramsBox"
+                             Grid.Column="1"
+                             Style="{StaticResource InputBoxStyle}"
+                             Text="100"
+                             Margin="0,0,9,0"/>
+
+                    <Button Grid.Column="2"
+                            Content="Добавить"
+                            Style="{StaticResource GreenButtonStyle}"
+                            Click="AddIngredient_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Список ингредиентов -->
+        <Border Grid.Row="3"
+                Background="#FFFFFF"
+                CornerRadius="13"
+                Padding="18"
+                Margin="0,0,0,14"
+                BorderBrush="#E8EDE5"
+                BorderThickness="1">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="ИНГРЕДИЕНТЫ РЕЦЕПТА"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="#78A889"
+                           Margin="0,0,0,14"/>
+
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="IngredientsPanel"/>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Итоговая пищевая ценность -->
+        <Border Grid.Row="4"
+                Background="#EAF2E9"
+                CornerRadius="12"
+                Padding="15"
+                Margin="0,0,0,14">
+
+            <StackPanel>
+                <TextBlock Text="ПИЩЕВАЯ ЦЕННОСТЬ РЕЦЕПТА"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="#527F65"
+                           Margin="0,0,0,8"/>
+
+                <TextBlock x:Name="SummaryText"
+                           Text="Добавьте ингредиенты"
+                           FontSize="13"
+                           Foreground="#263B31"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Сохранение -->
+        <Button Grid.Row="5"
+                Content="Сохранить рецепт"
+                Style="{StaticResource SaveButtonStyle}"
+                Click="SaveRecipe_Click"/>
+
+    </Grid>
+</Window>

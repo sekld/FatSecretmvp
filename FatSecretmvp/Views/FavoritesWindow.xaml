@@ -1,0 +1,88 @@
+﻿<Window x:Class="FatSecretmvp.Views.FavoritesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FatSecretmvp.Views"
+        mc:Ignorable="d"
+        Title="Избранное"
+        Height="750"
+        Width="1000"
+        MinHeight="600"
+        MinWidth="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7F2">
+
+    <Grid Margin="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+
+            <TextBlock Text="ТВОЯ КОЛЛЕКЦИЯ"
+                       FontSize="11"
+                       FontWeight="Bold"
+                       Foreground="#78A889"
+                       Margin="0,0,0,8"/>
+
+            <TextBlock Text="Избранные рецепты"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#263B31"/>
+
+            <TextBlock Text="Все блюда, которые ты сохранил и хочешь приготовить"
+                       FontSize="14"
+                       Foreground="#87948A"
+                       Margin="0,7,0,0"/>
+
+        </StackPanel>
+
+        <!-- Карточка избранного -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="18"
+                Padding="24"
+                BorderBrush="#E8EDE5"
+                BorderThickness="1">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,0,0,18">
+                    <TextBlock Text="Сохранённые блюда"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="#263B31"/>
+
+                    <TextBlock Text="Твоя подборка любимых рецептов"
+                               FontSize="12"
+                               Foreground="#87948A"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <StackPanel>
+                        <TextBlock x:Name="EmptyText"
+                                   Text="В избранном пока нет рецептов"
+                                   FontSize="14"
+                                   Foreground="#87948A"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,35"/>
+
+                        <StackPanel x:Name="FavoritesPanel"/>
+                    </StackPanel>
+
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
